@@ -1,0 +1,33 @@
+         3475787 function calls (3003865 primitive calls) in 1.578 seconds
+
+   Ordered by: cumulative time
+   List reduced from 127 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.010    0.010    1.617    1.617 performance.py:53(_process)
+        1    0.002    0.002    1.301    1.301 comparison.py:99(__init__)
+     1001    0.001    0.000    1.297    0.001 features.py:170(feature_pipeline)
+     1000    0.010    0.000    1.225    0.001 features.py:142(build_features)
+     1000    0.047    0.000    1.117    0.001 features.py:127(_ast_features)
+    21000    0.018    0.000    0.525    0.000 ast.py:109(dump)
+202000/21000    0.353    0.000    0.506    0.000 ast.py:127(_format)
+     2997    0.046    0.000    0.304    0.000 comparison.py:46(compare_features)
+158995/83995    0.037    0.000    0.268    0.000 {method 'join' of 'str' objects}
+     6994    0.005    0.000    0.248    0.000 hash.py:24(submission_hash)
+36000/20000    0.011    0.000    0.247    0.000 ast.py:183(<genexpr>)
+35000/1000    0.022    0.000    0.242    0.000 ast.py:502(visit)
+35000/1000    0.063    0.000    0.241    0.000 features.py:113(generic_visit)
+35000/1000    0.062    0.000    0.236    0.000 ast.py:555(generic_visit)
+     8994    0.006    0.000    0.152    0.000 dataclasses.py:1475(asdict)
+106916/8994    0.075    0.000    0.141    0.000 dataclasses.py:1499(_asdict_inner)
+    36000    0.024    0.000    0.128    0.000 ast.py:386(walk)
+     7994    0.010    0.000    0.125    0.000 hash.py:18(stable_hash)
+     1000    0.027    0.000    0.109    0.000 features.py:80(_tokens)
+    35000    0.016    0.000    0.099    0.000 {method 'extend' of 'collections.deque' objects}
+   791990    0.093    0.000    0.093    0.000 {built-in method builtins.isinstance}
+     7994    0.005    0.000    0.091    0.000 hash.py:8(canonical_json)
+     7994    0.014    0.000    0.086    0.000 __init__.py:185(dumps)
+   584911    0.085    0.000    0.085    0.000 {built-in method builtins.getattr}
+    69000    0.041    0.000    0.083    0.000 ast.py:280(iter_child_nodes)
+
+

@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "school-lab"
-version = "0.1.0"
-description = "Приём учебных работ и расширяемые анализаторы"
+version = "0.2.0"
+description = "Приём учебных работ и анализ сходства"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = []

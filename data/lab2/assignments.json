@@ -1,0 +1,44 @@
+[
+  {
+    "assignment_id": "task-01",
+    "allowed_template": "from typing import Iterable\n\ndef describe(values: Iterable[int]) -> str:\n    return ', '.join(str(value) for value in values)\n\n",
+    "requirements": [
+      "Сумма квадратов неотрицательных чисел"
+    ]
+  },
+  {
+    "assignment_id": "task-02",
+    "allowed_template": "from typing import Iterable\n\ndef describe(values: Iterable[int]) -> str:\n    return ', '.join(str(value) for value in values)\n\n",
+    "requirements": [
+      "Количество положительных чисел"
+    ]
+  },
+  {
+    "assignment_id": "task-03",
+    "allowed_template": "from typing import Iterable\n\ndef describe(values: Iterable[int]) -> str:\n    return ', '.join(str(value) for value in values)\n\n",
+    "requirements": [
+      "Максимальное абсолютное значение"
+    ]
+  },
+  {
+    "assignment_id": "task-04",
+    "allowed_template": "from typing import Iterable\n\ndef describe(values: Iterable[int]) -> str:\n    return ', '.join(str(value) for value in values)\n\n",
+    "requirements": [
+      "Произведение ненулевых чисел"
+    ]
+  },
+  {
+    "assignment_id": "task-05",
+    "allowed_template": "from typing import Iterable\n\ndef describe(values: Iterable[int]) -> str:\n    return ', '.join(str(value) for value in values)\n\n",
+    "requirements": [
+      "Число различных значений"
+    ]
+  },
+  {
+    "assignment_id": "task-06",
+    "allowed_template": "from typing import Iterable\n\ndef describe(values: Iterable[int]) -> str:\n    return ', '.join(str(value) for value in values)\n\n",
+    "requirements": [
+      "Сумма положительных чисел"
+    ]
+  }
+]

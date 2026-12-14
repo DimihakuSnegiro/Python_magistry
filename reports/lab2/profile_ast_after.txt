@@ -1,0 +1,33 @@
+         3083180 function calls (2689180 primitive calls) in 1.390 seconds
+
+   Ordered by: cumulative time
+   List reduced from 127 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.007    0.007    1.423    1.423 performance.py:53(_process)
+        1    0.002    0.002    1.337    1.337 comparison.py:99(__init__)
+     1001    0.001    0.000    1.334    0.001 features.py:170(feature_pipeline)
+     1000    0.010    0.000    1.261    0.001 features.py:142(build_features)
+     1000    0.049    0.000    1.152    0.001 features.py:127(_ast_features)
+    21000    0.018    0.000    0.542    0.000 ast.py:109(dump)
+202000/21000    0.365    0.000    0.522    0.000 ast.py:127(_format)
+153001/78001    0.037    0.000    0.274    0.000 {method 'join' of 'str' objects}
+36000/20000    0.012    0.000    0.254    0.000 ast.py:183(<genexpr>)
+35000/1000    0.023    0.000    0.250    0.000 ast.py:502(visit)
+35000/1000    0.066    0.000    0.248    0.000 features.py:113(generic_visit)
+35000/1000    0.064    0.000    0.244    0.000 ast.py:555(generic_visit)
+    36000    0.024    0.000    0.132    0.000 ast.py:386(walk)
+     1000    0.028    0.000    0.112    0.000 features.py:80(_tokens)
+    35000    0.017    0.000    0.102    0.000 {method 'extend' of 'collections.deque' objects}
+   780002    0.094    0.000    0.094    0.000 {built-in method builtins.isinstance}
+    69000    0.042    0.000    0.085    0.000 ast.py:280(iter_child_nodes)
+     2997    0.034    0.000    0.076    0.000 comparison.py:46(compare_features)
+    44000    0.038    0.000    0.075    0.000 tokenize.py:581(_generate_tokens_from_c_tokenizer)
+   495001    0.074    0.000    0.074    0.000 {built-in method builtins.getattr}
+     1001    0.001    0.000    0.072    0.000 features.py:49(validate_records)
+   200000    0.045    0.000    0.062    0.000 ast.py:268(iter_fields)
+     1000    0.001    0.000    0.048    0.000 ast.py:26(parse)
+     1000    0.001    0.000    0.048    0.000 hash.py:24(submission_hash)
+     1000    0.047    0.000    0.047    0.000 {built-in method builtins.compile}
+
+

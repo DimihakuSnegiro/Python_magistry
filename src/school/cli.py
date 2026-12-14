@@ -7,10 +7,14 @@ from pathlib import Path
 
 from .application import build_application
 from .assignments import load_assignments
+from .comparison import SimilarityIndex
 from .errors import AnalysisFailure, SubmissionError
+from .evaluation import evaluate_corpus
+from .features import SimilarityConfig, feature_pipeline, validate_records
 from .importer import import_source
 from .metrics import Timing, timed
 from .models import AnalysisContext, ImportReport
+from .performance import profile_similarity
 from .repository import InMemorySubmissionRepository
 from .service import SubmissionService
 from .sources import JSONLSource
@@ -127,6 +131,69 @@ def _positive_int(value: str) -> int:
     return number
 
 
+def _similarity_command(args: argparse.Namespace) -> int:
+    try:
+        if args.command == "compare":
+            templates = tuple(
+                path.read_text(encoding="utf-8") for path in args.templates
+            )
+            config = SimilarityConfig(
+                args.method, args.threshold, args.config_version, templates
+            )
+            assignments = load_assignments(args.assignments)
+            with JSONLSource(args.path).open() as records:
+                index = SimilarityIndex(
+                    feature_pipeline(validate_records(records), assignments, config)
+                )
+            reports = (
+                index.top_k(args.submission_id, config, args.top_k)
+                if args.submission_id
+                else index.pairs(config)
+            )
+            result: dict[str, object] = {
+                "method": config.method,
+                "config_version": config.version,
+                "reports": [asdict(report) for report in reports],
+                "duplicate_ids": index.duplicate_ids,
+                "revision_pairs": index.revision_pairs,
+            }
+        elif args.command == "evaluate":
+            result = evaluate_corpus(args.path)
+        else:
+            result = profile_similarity(
+                args.output_dir,
+                sizes=tuple(args.sizes),
+                repeat=args.repeat,
+                seed=args.seed,
+                queries=args.queries,
+            )
+        payload = json.dumps(result, ensure_ascii=True, indent=2)
+        if args.output is not None:
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(payload + "\n", encoding="utf-8")
+            print(json.dumps({"output": str(args.output)}, ensure_ascii=True))
+        elif args.command == "profile-similarity":
+            print(
+                json.dumps(
+                    {"output": str(args.output_dir / "performance.json")},
+                    ensure_ascii=True,
+                )
+            )
+        else:
+            print(payload)
+    except (OSError, UnicodeError) as exc:
+        return _source_error(exc)
+    except (AnalysisFailure, SubmissionError, ValueError) as exc:
+        print(
+            json.dumps(
+                {"code": "similarity_error", "message": str(exc)}, ensure_ascii=True
+            ),
+            file=sys.stderr,
+        )
+        return 2
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="school",
@@ -147,7 +214,42 @@ def main(argv: list[str] | None = None) -> int:
     )
     benchmark_command.add_argument("path", type=Path)
     benchmark_command.add_argument("--repeat", type=_positive_int, default=5)
+    compare_command = commands.add_parser(
+        "compare", help="Сходство кода одного задания"
+    )
+    compare_command.add_argument("path", type=Path)
+    compare_command.add_argument("--assignments", type=Path, required=True)
+    compare_command.add_argument("--method", choices=("token", "ast"), default="token")
+    compare_command.add_argument("--threshold", type=float, default=0.8)
+    compare_command.add_argument("--config-version", default="1")
+    compare_command.add_argument(
+        "--template", type=Path, action="append", dest="templates", default=[]
+    )
+    compare_command.add_argument("--submission-id")
+    compare_command.add_argument("--top-k", type=_positive_int, default=5)
+    compare_command.add_argument("--output", type=Path)
+    evaluate_command = commands.add_parser(
+        "evaluate", help="Настройка порогов и оценка двух методов"
+    )
+    evaluate_command.add_argument("path", type=Path)
+    evaluate_command.add_argument("--output", type=Path)
+    profile_command = commands.add_parser(
+        "profile-similarity", help="Замеры времени, памяти и cProfile"
+    )
+    profile_command.add_argument(
+        "--output-dir", type=Path, default=Path("reports/lab2")
+    )
+    profile_command.add_argument(
+        "--sizes", type=_positive_int, nargs="+", default=[100, 1000, 5000]
+    )
+    profile_command.add_argument("--repeat", type=_positive_int, default=3)
+    profile_command.add_argument("--seed", type=int, default=42)
+    profile_command.add_argument("--queries", type=_positive_int, default=3)
+    profile_command.set_defaults(output=None)
     args = parser.parse_args(argv)
+
+    if args.command in ("compare", "evaluate", "profile-similarity"):
+        return _similarity_command(args)
 
     if args.command == "analyze":
         return _analyze(

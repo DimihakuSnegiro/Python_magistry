@@ -1,0 +1,153 @@
+{
+  "method": "token",
+  "config_version": "2",
+  "reports": [
+    {
+      "left_id": "task-04-template_formatted_a",
+      "right_id": "task-04-template_formatted_b",
+      "left_hash": "81569d0281a47402ce94343d4e7e6ad0d15f9d9655ce2b9bcd790207b1910681",
+      "right_hash": "5c79db5049e4a9eeeac09d749e5b83f40bc73fe6f855fe81f54fc80a24cb588d",
+      "method": "token",
+      "analyzer_version": "1.0",
+      "config_hash": "f3254968fd1eac077ee82b5fe69cc3b2e334bfab6f73aab185939829d3cb10d6",
+      "threshold": 0.15151515151515152,
+      "score": 0.0,
+      "review_required": false,
+      "evidence": [],
+      "template_evidence": [
+        {
+          "submission_id": "task-04-template_formatted_a",
+          "field": "code",
+          "start_line": 1,
+          "end_line": 5
+        },
+        {
+          "submission_id": "task-04-template_formatted_b",
+          "field": "code",
+          "start_line": 1,
+          "end_line": 5
+        }
+      ],
+      "explanation": "Jaccard \u043c\u043d\u043e\u0436\u0435\u0441\u0442\u0432 \u0442\u043e\u043a\u0435\u043d\u043e\u0432\u044b\u0445 3-\u0433\u0440\u0430\u043c\u043c. \u0422\u043e\u0447\u043d\u044b\u0435 \u0431\u043b\u043e\u043a\u0438 \u0440\u0430\u0437\u0440\u0435\u0448\u0451\u043d\u043d\u043e\u0433\u043e \u0448\u0430\u0431\u043b\u043e\u043d\u0430 \u0438\u0441\u043a\u043b\u044e\u0447\u0435\u043d\u044b. \u0421\u0438\u0433\u043d\u0430\u043b \u043e\u0437\u043d\u0430\u0447\u0430\u0435\u0442 \u0440\u0443\u0447\u043d\u043e\u0439 \u0440\u0430\u0437\u0431\u043e\u0440, \u0441\u0445\u043e\u0434\u0441\u0442\u0432\u043e \u043d\u0435 \u0434\u043e\u043a\u0430\u0437\u044b\u0432\u0430\u0435\u0442 \u043d\u0430\u0440\u0443\u0448\u0435\u043d\u0438\u0435.",
+      "errors": []
+    },
+    {
+      "left_id": "task-04-template_formatted_a",
+      "right_id": "task-04-template",
+      "left_hash": "81569d0281a47402ce94343d4e7e6ad0d15f9d9655ce2b9bcd790207b1910681",
+      "right_hash": "a8f284f9ea9d54e479fc41f7c8393d4b93767835fe97498eff60590d1ed2d87d",
+      "method": "token",
+      "analyzer_version": "1.0",
+      "config_hash": "f3254968fd1eac077ee82b5fe69cc3b2e334bfab6f73aab185939829d3cb10d6",
+      "threshold": 0.15151515151515152,
+      "score": 0.0,
+      "review_required": false,
+      "evidence": [],
+      "template_evidence": [
+        {
+          "submission_id": "task-04-template_formatted_a",
+          "field": "code",
+          "start_line": 1,
+          "end_line": 5
+        },
+        {
+          "submission_id": "task-04-template",
+          "field": "code",
+          "start_line": 1,
+          "end_line": 5
+        }
+      ],
+      "explanation": "Jaccard \u043c\u043d\u043e\u0436\u0435\u0441\u0442\u0432 \u0442\u043e\u043a\u0435\u043d\u043e\u0432\u044b\u0445 3-\u0433\u0440\u0430\u043c\u043c. \u0422\u043e\u0447\u043d\u044b\u0435 \u0431\u043b\u043e\u043a\u0438 \u0440\u0430\u0437\u0440\u0435\u0448\u0451\u043d\u043d\u043e\u0433\u043e \u0448\u0430\u0431\u043b\u043e\u043d\u0430 \u0438\u0441\u043a\u043b\u044e\u0447\u0435\u043d\u044b. \u0421\u0438\u0433\u043d\u0430\u043b \u043e\u0437\u043d\u0430\u0447\u0430\u0435\u0442 \u0440\u0443\u0447\u043d\u043e\u0439 \u0440\u0430\u0437\u0431\u043e\u0440, \u0441\u0445\u043e\u0434\u0441\u0442\u0432\u043e \u043d\u0435 \u0434\u043e\u043a\u0430\u0437\u044b\u0432\u0430\u0435\u0442 \u043d\u0430\u0440\u0443\u0448\u0435\u043d\u0438\u0435.",
+      "errors": []
+    },
+    {
+      "left_id": "task-04-template_formatted_a",
+      "right_id": "task-04-syntax",
+      "left_hash": "81569d0281a47402ce94343d4e7e6ad0d15f9d9655ce2b9bcd790207b1910681",
+      "right_hash": "3edc3ed567fba8fccbd9e78910d22164036b50d0ce3289ae97bce786dce08be6",
+      "method": "token",
+      "analyzer_version": "1.0",
+      "config_hash": "f3254968fd1eac077ee82b5fe69cc3b2e334bfab6f73aab185939829d3cb10d6",
+      "threshold": 0.15151515151515152,
+      "score": 0.0,
+      "review_required": false,
+      "evidence": [],
+      "template_evidence": [
+        {
+          "submission_id": "task-04-template_formatted_a",
+          "field": "code",
+          "start_line": 1,
+          "end_line": 5
+        },
+        {
+          "submission_id": "task-04-syntax",
+          "field": "code",
+          "start_line": 1,
+          "end_line": 5
+        }
+      ],
+      "explanation": "Jaccard \u043c\u043d\u043e\u0436\u0435\u0441\u0442\u0432 \u0442\u043e\u043a\u0435\u043d\u043e\u0432\u044b\u0445 3-\u0433\u0440\u0430\u043c\u043c. \u0422\u043e\u0447\u043d\u044b\u0435 \u0431\u043b\u043e\u043a\u0438 \u0440\u0430\u0437\u0440\u0435\u0448\u0451\u043d\u043d\u043e\u0433\u043e \u0448\u0430\u0431\u043b\u043e\u043d\u0430 \u0438\u0441\u043a\u043b\u044e\u0447\u0435\u043d\u044b. \u0421\u0438\u0433\u043d\u0430\u043b \u043e\u0437\u043d\u0430\u0447\u0430\u0435\u0442 \u0440\u0443\u0447\u043d\u043e\u0439 \u0440\u0430\u0437\u0431\u043e\u0440, \u0441\u0445\u043e\u0434\u0441\u0442\u0432\u043e \u043d\u0435 \u0434\u043e\u043a\u0430\u0437\u044b\u0432\u0430\u0435\u0442 \u043d\u0430\u0440\u0443\u0448\u0435\u043d\u0438\u0435.",
+      "errors": []
+    },
+    {
+      "left_id": "task-04-template_formatted_a",
+      "right_id": "task-04-renamed",
+      "left_hash": "81569d0281a47402ce94343d4e7e6ad0d15f9d9655ce2b9bcd790207b1910681",
+      "right_hash": "834981b5d12f39438794518ee7fa26584975812733a82e60e5e3161085e2b1ee",
+      "method": "token",
+      "analyzer_version": "1.0",
+      "config_hash": "f3254968fd1eac077ee82b5fe69cc3b2e334bfab6f73aab185939829d3cb10d6",
+      "threshold": 0.15151515151515152,
+      "score": 0.0,
+      "review_required": false,
+      "evidence": [],
+      "template_evidence": [
+        {
+          "submission_id": "task-04-template_formatted_a",
+          "field": "code",
+          "start_line": 1,
+          "end_line": 5
+        },
+        {
+          "submission_id": "task-04-renamed",
+          "field": "code",
+          "start_line": 1,
+          "end_line": 5
+        }
+      ],
+      "explanation": "Jaccard \u043c\u043d\u043e\u0436\u0435\u0441\u0442\u0432 \u0442\u043e\u043a\u0435\u043d\u043e\u0432\u044b\u0445 3-\u0433\u0440\u0430\u043c\u043c. \u0422\u043e\u0447\u043d\u044b\u0435 \u0431\u043b\u043e\u043a\u0438 \u0440\u0430\u0437\u0440\u0435\u0448\u0451\u043d\u043d\u043e\u0433\u043e \u0448\u0430\u0431\u043b\u043e\u043d\u0430 \u0438\u0441\u043a\u043b\u044e\u0447\u0435\u043d\u044b. \u0421\u0438\u0433\u043d\u0430\u043b \u043e\u0437\u043d\u0430\u0447\u0430\u0435\u0442 \u0440\u0443\u0447\u043d\u043e\u0439 \u0440\u0430\u0437\u0431\u043e\u0440, \u0441\u0445\u043e\u0434\u0441\u0442\u0432\u043e \u043d\u0435 \u0434\u043e\u043a\u0430\u0437\u044b\u0432\u0430\u0435\u0442 \u043d\u0430\u0440\u0443\u0448\u0435\u043d\u0438\u0435.",
+      "errors": []
+    },
+    {
+      "left_id": "task-04-template_formatted_a",
+      "right_id": "task-04-independent",
+      "left_hash": "81569d0281a47402ce94343d4e7e6ad0d15f9d9655ce2b9bcd790207b1910681",
+      "right_hash": "ddc5decbf850f84ba0f8a9551e4d759a31f2ca3fc32a4c49e8fbdbfb72c992c4",
+      "method": "token",
+      "analyzer_version": "1.0",
+      "config_hash": "f3254968fd1eac077ee82b5fe69cc3b2e334bfab6f73aab185939829d3cb10d6",
+      "threshold": 0.15151515151515152,
+      "score": 0.0,
+      "review_required": false,
+      "evidence": [],
+      "template_evidence": [
+        {
+          "submission_id": "task-04-template_formatted_a",
+          "field": "code",
+          "start_line": 1,
+          "end_line": 5
+        },
+        {
+          "submission_id": "task-04-independent",
+          "field": "code",
+          "start_line": 1,
+          "end_line": 5
+        }
+      ],
+      "explanation": "Jaccard \u043c\u043d\u043e\u0436\u0435\u0441\u0442\u0432 \u0442\u043e\u043a\u0435\u043d\u043e\u0432\u044b\u0445 3-\u0433\u0440\u0430\u043c\u043c. \u0422\u043e\u0447\u043d\u044b\u0435 \u0431\u043b\u043e\u043a\u0438 \u0440\u0430\u0437\u0440\u0435\u0448\u0451\u043d\u043d\u043e\u0433\u043e \u0448\u0430\u0431\u043b\u043e\u043d\u0430 \u0438\u0441\u043a\u043b\u044e\u0447\u0435\u043d\u044b. \u0421\u0438\u0433\u043d\u0430\u043b \u043e\u0437\u043d\u0430\u0447\u0430\u0435\u0442 \u0440\u0443\u0447\u043d\u043e\u0439 \u0440\u0430\u0437\u0431\u043e\u0440, \u0441\u0445\u043e\u0434\u0441\u0442\u0432\u043e \u043d\u0435 \u0434\u043e\u043a\u0430\u0437\u044b\u0432\u0430\u0435\u0442 \u043d\u0430\u0440\u0443\u0448\u0435\u043d\u0438\u0435.",
+      "errors": []
+    }
+  ],
+  "duplicate_ids": [],
+  "revision_pairs": []
+}

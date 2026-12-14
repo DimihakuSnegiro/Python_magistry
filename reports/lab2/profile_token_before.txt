@@ -1,0 +1,33 @@
+         1061787 function calls (963865 primitive calls) in 0.591 seconds
+
+   Ordered by: cumulative time
+   List reduced from 110 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.008    0.008    0.625    0.625 performance.py:53(_process)
+        1    0.002    0.002    0.322    0.322 comparison.py:99(__init__)
+     1001    0.001    0.000    0.319    0.000 features.py:170(feature_pipeline)
+     2997    0.043    0.000    0.287    0.000 comparison.py:46(compare_features)
+     1000    0.007    0.000    0.255    0.000 features.py:142(build_features)
+     6994    0.005    0.000    0.222    0.000 hash.py:24(submission_hash)
+     1000    0.036    0.000    0.164    0.000 features.py:99(_token_features)
+     8994    0.005    0.000    0.136    0.000 dataclasses.py:1475(asdict)
+106916/8994    0.067    0.000    0.126    0.000 dataclasses.py:1499(_asdict_inner)
+     7994    0.009    0.000    0.110    0.000 hash.py:18(stable_hash)
+     1000    0.025    0.000    0.096    0.000 features.py:80(_tokens)
+     7994    0.004    0.000    0.080    0.000 hash.py:8(canonical_json)
+     7994    0.012    0.000    0.076    0.000 __init__.py:185(dumps)
+    44000    0.033    0.000    0.063    0.000 tokenize.py:581(_generate_tokens_from_c_tokenizer)
+     1001    0.001    0.000    0.063    0.000 features.py:49(validate_records)
+     7994    0.009    0.000    0.062    0.000 encoder.py:185(encode)
+     7994    0.049    0.000    0.049    0.000 encoder.py:207(iterencode)
+    15988    0.027    0.000    0.043    0.000 dataclasses.py:1445(fields)
+     1000    0.008    0.000    0.036    0.000 parser.py:107(parse_submission)
+    43000    0.016    0.000    0.030    0.000 __init__.py:453(_make)
+     1001    0.003    0.000    0.026    0.000 sources.py:24(_read_records)
+   104000    0.024    0.000    0.024    0.000 features.py:104(<genexpr>)
+     2997    0.021    0.000    0.022    0.000 comparison.py:38(jaccard)
+     1000    0.001    0.000    0.018    0.000 parser.py:178(decode_json)
+     1000    0.002    0.000    0.017    0.000 __init__.py:304(loads)
+
+

@@ -1,0 +1,278 @@
+{
+  "method": "ast",
+  "config_version": "1",
+  "reports": [
+    {
+      "left_id": "task-01-base",
+      "right_id": "task-01-renamed",
+      "left_hash": "f07f9c5c41f847e56262e27bf83deee3300e660dbb7297121d260a5ac990712b",
+      "right_hash": "a4b9090d2764c482265fcbd7cd5c7054153ed2596be10336a1aae888b93c55f3",
+      "method": "ast",
+      "analyzer_version": "1.0",
+      "config_hash": "869e98a5bc7e99a66e4293042b2762adaf9e1e968c4634633c6b20d424449f79",
+      "threshold": 0.8,
+      "score": 1.0,
+      "review_required": true,
+      "evidence": [
+        {
+          "submission_id": "task-01-base",
+          "field": "code",
+          "start_line": 7,
+          "end_line": 7
+        },
+        {
+          "submission_id": "task-01-renamed",
+          "field": "code",
+          "start_line": 7,
+          "end_line": 7
+        },
+        {
+          "submission_id": "task-01-base",
+          "field": "code",
+          "start_line": 7,
+          "end_line": 7
+        },
+        {
+          "submission_id": "task-01-renamed",
+          "field": "code",
+          "start_line": 7,
+          "end_line": 7
+        },
+        {
+          "submission_id": "task-01-base",
+          "field": "code",
+          "start_line": 7,
+          "end_line": 7
+        },
+        {
+          "submission_id": "task-01-renamed",
+          "field": "code",
+          "start_line": 7,
+          "end_line": 7
+        },
+        {
+          "submission_id": "task-01-base",
+          "field": "code",
+          "start_line": 7,
+          "end_line": 7
+        },
+        {
+          "submission_id": "task-01-renamed",
+          "field": "code",
+          "start_line": 7,
+          "end_line": 7
+        },
+        {
+          "submission_id": "task-01-base",
+          "field": "code",
+          "start_line": 6,
+          "end_line": 7
+        },
+        {
+          "submission_id": "task-01-renamed",
+          "field": "code",
+          "start_line": 6,
+          "end_line": 7
+        }
+      ],
+      "template_evidence": [
+        {
+          "submission_id": "task-01-base",
+          "field": "code",
+          "start_line": 1,
+          "end_line": 5
+        },
+        {
+          "submission_id": "task-01-renamed",
+          "field": "code",
+          "start_line": 1,
+          "end_line": 5
+        }
+      ],
+      "explanation": "Jaccard \u043c\u043d\u043e\u0436\u0435\u0441\u0442\u0432 \u043d\u043e\u0440\u043c\u0430\u043b\u0438\u0437\u043e\u0432\u0430\u043d\u043d\u044b\u0445 \u043f\u043e\u0434\u0434\u0435\u0440\u0435\u0432\u044c\u0435\u0432 AST. \u0422\u043e\u0447\u043d\u044b\u0435 \u0431\u043b\u043e\u043a\u0438 \u0440\u0430\u0437\u0440\u0435\u0448\u0451\u043d\u043d\u043e\u0433\u043e \u0448\u0430\u0431\u043b\u043e\u043d\u0430 \u0438\u0441\u043a\u043b\u044e\u0447\u0435\u043d\u044b. \u0421\u0438\u0433\u043d\u0430\u043b \u043e\u0437\u043d\u0430\u0447\u0430\u0435\u0442 \u0440\u0443\u0447\u043d\u043e\u0439 \u0440\u0430\u0437\u0431\u043e\u0440, \u0441\u0445\u043e\u0434\u0441\u0442\u0432\u043e \u043d\u0435 \u0434\u043e\u043a\u0430\u0437\u044b\u0432\u0430\u0435\u0442 \u043d\u0430\u0440\u0443\u0448\u0435\u043d\u0438\u0435.",
+      "errors": []
+    },
+    {
+      "left_id": "task-01-base",
+      "right_id": "task-01-formatted",
+      "left_hash": "f07f9c5c41f847e56262e27bf83deee3300e660dbb7297121d260a5ac990712b",
+      "right_hash": "09e19ea92f79b499ed2a82e8655b6bad9e15ececf39626dd4834c8f36c4d9cdb",
+      "method": "ast",
+      "analyzer_version": "1.0",
+      "config_hash": "869e98a5bc7e99a66e4293042b2762adaf9e1e968c4634633c6b20d424449f79",
+      "threshold": 0.8,
+      "score": 1.0,
+      "review_required": true,
+      "evidence": [
+        {
+          "submission_id": "task-01-base",
+          "field": "code",
+          "start_line": 7,
+          "end_line": 7
+        },
+        {
+          "submission_id": "task-01-formatted",
+          "field": "code",
+          "start_line": 8,
+          "end_line": 8
+        },
+        {
+          "submission_id": "task-01-base",
+          "field": "code",
+          "start_line": 7,
+          "end_line": 7
+        },
+        {
+          "submission_id": "task-01-formatted",
+          "field": "code",
+          "start_line": 8,
+          "end_line": 8
+        },
+        {
+          "submission_id": "task-01-base",
+          "field": "code",
+          "start_line": 7,
+          "end_line": 7
+        },
+        {
+          "submission_id": "task-01-formatted",
+          "field": "code",
+          "start_line": 8,
+          "end_line": 8
+        },
+        {
+          "submission_id": "task-01-base",
+          "field": "code",
+          "start_line": 7,
+          "end_line": 7
+        },
+        {
+          "submission_id": "task-01-formatted",
+          "field": "code",
+          "start_line": 8,
+          "end_line": 8
+        },
+        {
+          "submission_id": "task-01-base",
+          "field": "code",
+          "start_line": 6,
+          "end_line": 7
+        },
+        {
+          "submission_id": "task-01-formatted",
+          "field": "code",
+          "start_line": 6,
+          "end_line": 8
+        }
+      ],
+      "template_evidence": [
+        {
+          "submission_id": "task-01-base",
+          "field": "code",
+          "start_line": 1,
+          "end_line": 5
+        },
+        {
+          "submission_id": "task-01-formatted",
+          "field": "code",
+          "start_line": 1,
+          "end_line": 5
+        }
+      ],
+      "explanation": "Jaccard \u043c\u043d\u043e\u0436\u0435\u0441\u0442\u0432 \u043d\u043e\u0440\u043c\u0430\u043b\u0438\u0437\u043e\u0432\u0430\u043d\u043d\u044b\u0445 \u043f\u043e\u0434\u0434\u0435\u0440\u0435\u0432\u044c\u0435\u0432 AST. \u0422\u043e\u0447\u043d\u044b\u0435 \u0431\u043b\u043e\u043a\u0438 \u0440\u0430\u0437\u0440\u0435\u0448\u0451\u043d\u043d\u043e\u0433\u043e \u0448\u0430\u0431\u043b\u043e\u043d\u0430 \u0438\u0441\u043a\u043b\u044e\u0447\u0435\u043d\u044b. \u0421\u0438\u0433\u043d\u0430\u043b \u043e\u0437\u043d\u0430\u0447\u0430\u0435\u0442 \u0440\u0443\u0447\u043d\u043e\u0439 \u0440\u0430\u0437\u0431\u043e\u0440, \u0441\u0445\u043e\u0434\u0441\u0442\u0432\u043e \u043d\u0435 \u0434\u043e\u043a\u0430\u0437\u044b\u0432\u0430\u0435\u0442 \u043d\u0430\u0440\u0443\u0448\u0435\u043d\u0438\u0435.",
+      "errors": []
+    },
+    {
+      "left_id": "task-01-base",
+      "right_id": "task-01-copy",
+      "left_hash": "f07f9c5c41f847e56262e27bf83deee3300e660dbb7297121d260a5ac990712b",
+      "right_hash": "f21e7c41c918ed5f81f4090a3cdff7347ad31501a06a13505f8bc69c6f8f9904",
+      "method": "ast",
+      "analyzer_version": "1.0",
+      "config_hash": "869e98a5bc7e99a66e4293042b2762adaf9e1e968c4634633c6b20d424449f79",
+      "threshold": 0.8,
+      "score": 1.0,
+      "review_required": true,
+      "evidence": [
+        {
+          "submission_id": "task-01-base",
+          "field": "code",
+          "start_line": 7,
+          "end_line": 7
+        },
+        {
+          "submission_id": "task-01-copy",
+          "field": "code",
+          "start_line": 7,
+          "end_line": 7
+        },
+        {
+          "submission_id": "task-01-base",
+          "field": "code",
+          "start_line": 7,
+          "end_line": 7
+        },
+        {
+          "submission_id": "task-01-copy",
+          "field": "code",
+          "start_line": 7,
+          "end_line": 7
+        },
+        {
+          "submission_id": "task-01-base",
+          "field": "code",
+          "start_line": 7,
+          "end_line": 7
+        },
+        {
+          "submission_id": "task-01-copy",
+          "field": "code",
+          "start_line": 7,
+          "end_line": 7
+        },
+        {
+          "submission_id": "task-01-base",
+          "field": "code",
+          "start_line": 7,
+          "end_line": 7
+        },
+        {
+          "submission_id": "task-01-copy",
+          "field": "code",
+          "start_line": 7,
+          "end_line": 7
+        },
+        {
+          "submission_id": "task-01-base",
+          "field": "code",
+          "start_line": 6,
+          "end_line": 7
+        },
+        {
+          "submission_id": "task-01-copy",
+          "field": "code",
+          "start_line": 6,
+          "end_line": 7
+        }
+      ],
+      "template_evidence": [
+        {
+          "submission_id": "task-01-base",
+          "field": "code",
+          "start_line": 1,
+          "end_line": 5
+        },
+        {
+          "submission_id": "task-01-copy",
+          "field": "code",
+          "start_line": 1,
+          "end_line": 5
+        }
+      ],
+      "explanation": "Jaccard \u043c\u043d\u043e\u0436\u0435\u0441\u0442\u0432 \u043d\u043e\u0440\u043c\u0430\u043b\u0438\u0437\u043e\u0432\u0430\u043d\u043d\u044b\u0445 \u043f\u043e\u0434\u0434\u0435\u0440\u0435\u0432\u044c\u0435\u0432 AST. \u0422\u043e\u0447\u043d\u044b\u0435 \u0431\u043b\u043e\u043a\u0438 \u0440\u0430\u0437\u0440\u0435\u0448\u0451\u043d\u043d\u043e\u0433\u043e \u0448\u0430\u0431\u043b\u043e\u043d\u0430 \u0438\u0441\u043a\u043b\u044e\u0447\u0435\u043d\u044b. \u0421\u0438\u0433\u043d\u0430\u043b \u043e\u0437\u043d\u0430\u0447\u0430\u0435\u0442 \u0440\u0443\u0447\u043d\u043e\u0439 \u0440\u0430\u0437\u0431\u043e\u0440, \u0441\u0445\u043e\u0434\u0441\u0442\u0432\u043e \u043d\u0435 \u0434\u043e\u043a\u0430\u0437\u044b\u0432\u0430\u0435\u0442 \u043d\u0430\u0440\u0443\u0448\u0435\u043d\u0438\u0435.",
+      "errors": []
+    }
+  ],
+  "duplicate_ids": [],
+  "revision_pairs": []
+}
