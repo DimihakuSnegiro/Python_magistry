@@ -12,6 +12,7 @@ from .errors import AnalysisFailure, SubmissionError
 from .evaluation import evaluate_corpus
 from .features import SimilarityConfig, feature_pipeline, validate_records
 from .importer import import_source
+from .job_cli import add_job_commands, job_command
 from .metrics import Timing, timed
 from .models import AnalysisContext, ImportReport
 from .performance import profile_similarity
@@ -205,10 +206,11 @@ def main(argv: list[str] | None = None) -> int:
     analyze_command = commands.add_parser(
         "analyze", help="Импорт и анализ в одном процессе"
     )
-    analyze_command.add_argument("path", type=Path)
+    analyze_command.add_argument("path", type=Path, nargs="?")
     analyze_command.add_argument("--assignments", type=Path, required=True)
     analyze_command.add_argument("--analyzer", action="append", dest="analyzers")
     analyze_command.add_argument("--config-version", default="1")
+    add_job_commands(commands, analyze_command)
     benchmark_command = commands.add_parser(
         "benchmark", help="Измерить время импорта в свежий репозиторий"
     )
@@ -247,6 +249,14 @@ def main(argv: list[str] | None = None) -> int:
     profile_command.add_argument("--queries", type=_positive_int, default=3)
     profile_command.set_defaults(output=None)
     args = parser.parse_args(argv)
+
+    if args.command in ("submit", "status", "report", "cancel", "benchmark-jobs"):
+        return job_command(args)
+    if args.command == "analyze":
+        if args.db is not None:
+            return job_command(args)
+        if args.path is None or args.submission_ids or args.idempotency_key:
+            parser.error("Для анализа сохранённых сдач укажите --db")
 
     if args.command in ("compare", "evaluate", "profile-similarity"):
         return _similarity_command(args)
