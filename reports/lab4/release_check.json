@@ -1,0 +1,285 @@
+{
+  "python": "3.14.2 (tags/v3.14.2:df79316, Dec  5 2025, 17:18:21) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "wheel": "school_lab-1.0.0-py3-none-any.whl",
+  "network_required": false,
+  "installed_path": "C:\\Users\\sneg2\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{7067464c-0fde-4e76-ba9a-e4898c41c2af}\\Temp\\school-release-vtqw8p0x\\venv\\Lib\\site-packages\\school\\__init__.py",
+  "source_root": "C:\\python",
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\sneg2\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{7067464c-0fde-4e76-ba9a-e4898c41c2af}\\Temp\\school-release-vtqw8p0x\\venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-I",
+        "-m",
+        "pip",
+        "install",
+        "--no-index",
+        "--no-deps",
+        "C:\\python\\dist\\school_lab-1.0.0-py3-none-any.whl"
+      ],
+      "cwd": "C:\\Users\\sneg2\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{7067464c-0fde-4e76-ba9a-e4898c41c2af}\\Temp\\school-release-vtqw8p0x\\outside-source",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "C:\\Users\\sneg2\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{7067464c-0fde-4e76-ba9a-e4898c41c2af}\\Temp\\school-release-vtqw8p0x\\venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-I",
+        "-c",
+        "import school; print(school.__file__)"
+      ],
+      "cwd": "C:\\Users\\sneg2\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{7067464c-0fde-4e76-ba9a-e4898c41c2af}\\Temp\\school-release-vtqw8p0x\\outside-source",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "C:\\Users\\sneg2\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{7067464c-0fde-4e76-ba9a-e4898c41c2af}\\Temp\\school-release-vtqw8p0x\\venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-I",
+        "-m",
+        "school",
+        "--help"
+      ],
+      "cwd": "C:\\Users\\sneg2\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{7067464c-0fde-4e76-ba9a-e4898c41c2af}\\Temp\\school-release-vtqw8p0x\\outside-source",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "C:\\Users\\sneg2\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{7067464c-0fde-4e76-ba9a-e4898c41c2af}\\Temp\\school-release-vtqw8p0x\\venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-I",
+        "-m",
+        "school",
+        "pipeline",
+        "submissions.jsonl",
+        "--assignments",
+        "assignments.json",
+        "--analyzer",
+        "declaration",
+        "--idempotency-key",
+        "release-demo",
+        "--db",
+        "school.sqlite3"
+      ],
+      "cwd": "C:\\Users\\sneg2\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{7067464c-0fde-4e76-ba9a-e4898c41c2af}\\Temp\\school-release-vtqw8p0x\\outside-source",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "C:\\Users\\sneg2\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{7067464c-0fde-4e76-ba9a-e4898c41c2af}\\Temp\\school-release-vtqw8p0x\\venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-I",
+        "-m",
+        "school",
+        "report",
+        "4cd48cc0-6936-46b4-8797-02733da67be9",
+        "--db",
+        "school.sqlite3"
+      ],
+      "cwd": "C:\\Users\\sneg2\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{7067464c-0fde-4e76-ba9a-e4898c41c2af}\\Temp\\school-release-vtqw8p0x\\outside-source",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "C:\\Users\\sneg2\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{7067464c-0fde-4e76-ba9a-e4898c41c2af}\\Temp\\school-release-vtqw8p0x\\venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-I",
+        "-m",
+        "school",
+        "decide",
+        "4cd48cc0-6936-46b4-8797-02733da67be9",
+        "--db",
+        "school.sqlite3",
+        "--teacher-id",
+        "teacher-demo",
+        "--outcome",
+        "needs_clarification",
+        "--rationale",
+        "Объясните, как проверялся результат помощника."
+      ],
+      "cwd": "C:\\Users\\sneg2\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{7067464c-0fde-4e76-ba9a-e4898c41c2af}\\Temp\\school-release-vtqw8p0x\\outside-source",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "C:\\Users\\sneg2\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{7067464c-0fde-4e76-ba9a-e4898c41c2af}\\Temp\\school-release-vtqw8p0x\\venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-I",
+        "-m",
+        "school",
+        "feedback",
+        "4cd48cc0-6936-46b4-8797-02733da67be9",
+        "--db",
+        "school.sqlite3",
+        "--student-id",
+        "student-001"
+      ],
+      "cwd": "C:\\Users\\sneg2\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{7067464c-0fde-4e76-ba9a-e4898c41c2af}\\Temp\\school-release-vtqw8p0x\\outside-source",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "C:\\Users\\sneg2\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{7067464c-0fde-4e76-ba9a-e4898c41c2af}\\Temp\\school-release-vtqw8p0x\\venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-I",
+        "-m",
+        "school",
+        "backup",
+        "backup.sqlite3",
+        "--db",
+        "school.sqlite3"
+      ],
+      "cwd": "C:\\Users\\sneg2\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{7067464c-0fde-4e76-ba9a-e4898c41c2af}\\Temp\\school-release-vtqw8p0x\\outside-source",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "C:\\Users\\sneg2\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{7067464c-0fde-4e76-ba9a-e4898c41c2af}\\Temp\\school-release-vtqw8p0x\\venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-I",
+        "-m",
+        "school",
+        "restore",
+        "backup.sqlite3",
+        "--db",
+        "restored.sqlite3"
+      ],
+      "cwd": "C:\\Users\\sneg2\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{7067464c-0fde-4e76-ba9a-e4898c41c2af}\\Temp\\school-release-vtqw8p0x\\outside-source",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "C:\\Users\\sneg2\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{7067464c-0fde-4e76-ba9a-e4898c41c2af}\\Temp\\school-release-vtqw8p0x\\venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-I",
+        "-m",
+        "school",
+        "feedback",
+        "4cd48cc0-6936-46b4-8797-02733da67be9",
+        "--db",
+        "restored.sqlite3",
+        "--student-id",
+        "student-001"
+      ],
+      "cwd": "C:\\Users\\sneg2\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{7067464c-0fde-4e76-ba9a-e4898c41c2af}\\Temp\\school-release-vtqw8p0x\\outside-source",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "C:\\Users\\sneg2\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{7067464c-0fde-4e76-ba9a-e4898c41c2af}\\Temp\\school-release-vtqw8p0x\\venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "school",
+        "pipeline",
+        "submissions.jsonl",
+        "--assignments",
+        "assignments.json",
+        "--plugin",
+        "review_plugin:ExplanationHintAnalyzer",
+        "--analyzer",
+        "explanation_hint",
+        "--idempotency-key",
+        "external-plugin",
+        "--db",
+        "plugin.sqlite3"
+      ],
+      "cwd": "C:\\Users\\sneg2\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{7067464c-0fde-4e76-ba9a-e4898c41c2af}\\Temp\\school-release-vtqw8p0x\\outside-source",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "C:\\Users\\sneg2\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{7067464c-0fde-4e76-ba9a-e4898c41c2af}\\Temp\\school-release-vtqw8p0x\\venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-I",
+        "-m",
+        "school",
+        "diagnostics",
+        "--db",
+        "school.sqlite3",
+        "--output",
+        "diagnostics.json",
+        "--log",
+        "events.jsonl"
+      ],
+      "cwd": "C:\\Users\\sneg2\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{7067464c-0fde-4e76-ba9a-e4898c41c2af}\\Temp\\school-release-vtqw8p0x\\outside-source",
+      "exit_code": 0
+    }
+  ],
+  "statuses": {
+    "succeeded": 2
+  },
+  "external_plugin": {
+    "succeeded": 2
+  },
+  "decisions": 1,
+  "backup_restore_equal": true,
+  "diagnostics": {
+    "statuses": {
+      "succeeded": 2
+    },
+    "jobs_total": 2,
+    "attempts_total": 2,
+    "retries": 0,
+    "duration_ms": 347.537,
+    "events": [
+      {
+        "analyzer_id": "declaration",
+        "analyzer_version": "1.1",
+        "attempt_no": 1,
+        "correlation_id": "0c109b45-8107-4e45-af12-c4c1c51c12d3",
+        "created_at": "2026-12-14T23:43:02.521655+00:00",
+        "duration_ms": 0,
+        "error_code": null,
+        "job_id": "4cd48cc0-6936-46b4-8797-02733da67be9",
+        "status": "running"
+      },
+      {
+        "analyzer_id": "declaration",
+        "analyzer_version": "1.1",
+        "attempt_no": 1,
+        "correlation_id": "0c109b45-8107-4e45-af12-c4c1c51c12d3",
+        "created_at": "2026-12-14T23:43:02.699376+00:00",
+        "duration_ms": 171.546,
+        "error_code": null,
+        "job_id": "4cd48cc0-6936-46b4-8797-02733da67be9",
+        "status": "succeeded"
+      },
+      {
+        "analyzer_id": "declaration",
+        "analyzer_version": "1.1",
+        "attempt_no": 1,
+        "correlation_id": "0c109b45-8107-4e45-af12-c4c1c51c12d3",
+        "created_at": "2026-12-14T23:43:02.705003+00:00",
+        "duration_ms": 0,
+        "error_code": null,
+        "job_id": "d42b2592-1f61-46ac-88cf-f37a17443f73",
+        "status": "running"
+      },
+      {
+        "analyzer_id": "declaration",
+        "analyzer_version": "1.1",
+        "attempt_no": 1,
+        "correlation_id": "0c109b45-8107-4e45-af12-c4c1c51c12d3",
+        "created_at": "2026-12-14T23:43:02.887356+00:00",
+        "duration_ms": 175.991,
+        "error_code": null,
+        "job_id": "d42b2592-1f61-46ac-88cf-f37a17443f73",
+        "status": "succeeded"
+      }
+    ]
+  },
+  "duration_seconds": 8.984
+}

@@ -1,0 +1,547 @@
+{
+  "python": "3.14.2 (tags/v3.14.2:df79316, Dec  5 2025, 17:18:21) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "pid": 8104,
+  "repeat": 1,
+  "results": [
+    {
+      "scenario": "baseline",
+      "command": [
+        "C:\\Users\\sneg2\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+        "-m",
+        "school",
+        "pipeline",
+        "C:\\python\\data\\extensions.jsonl",
+        "--assignments",
+        "C:\\python\\data\\assignments.json",
+        "--db",
+        "C:\\Users\\sneg2\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{26e0c89c-53d1-4b54-a865-f7201f163981}\\Temp\\school-failures-hwianu2z\\baseline.sqlite3",
+        "--submission-id",
+        "extra-001",
+        "--idempotency-key",
+        "experiment",
+        "--analyzer",
+        "length",
+        "--backoff",
+        "0",
+        "--jitter",
+        "0"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 0.644,
+      "diagnostics": {
+        "statuses": {
+          "succeeded": 1
+        },
+        "jobs_total": 1,
+        "attempts_total": 1,
+        "retries": 0,
+        "duration_ms": 241.489,
+        "events": [
+          {
+            "analyzer_id": "length",
+            "analyzer_version": "1.0",
+            "attempt_no": 1,
+            "correlation_id": "fdce7498-5c68-4a40-ba3c-c4f91d9babce",
+            "created_at": "2026-12-14T23:42:07.919973+00:00",
+            "duration_ms": 0,
+            "error_code": null,
+            "job_id": "343c9495-dbd7-4ac9-b48a-09e17003db20",
+            "status": "running"
+          },
+          {
+            "analyzer_id": "length",
+            "analyzer_version": "1.0",
+            "attempt_no": 1,
+            "correlation_id": "fdce7498-5c68-4a40-ba3c-c4f91d9babce",
+            "created_at": "2026-12-14T23:42:08.169235+00:00",
+            "duration_ms": 241.489,
+            "error_code": null,
+            "job_id": "343c9495-dbd7-4ac9-b48a-09e17003db20",
+            "status": "succeeded"
+          }
+        ]
+      },
+      "reports": 1,
+      "attempts": [
+        {
+          "analyzer_id": "length",
+          "history": [
+            {
+              "attempt_no": 1,
+              "status": "succeeded",
+              "error_code": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "permanent",
+      "command": [
+        "C:\\Users\\sneg2\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+        "-m",
+        "school",
+        "pipeline",
+        "C:\\python\\data\\extensions.jsonl",
+        "--assignments",
+        "C:\\python\\data\\assignments.json",
+        "--db",
+        "C:\\Users\\sneg2\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{26e0c89c-53d1-4b54-a865-f7201f163981}\\Temp\\school-failures-hwianu2z\\permanent.sqlite3",
+        "--submission-id",
+        "extra-001",
+        "--idempotency-key",
+        "experiment",
+        "--analyzer",
+        "length",
+        "--backoff",
+        "0",
+        "--jitter",
+        "0",
+        "--plugin",
+        "school.plugins:BrokenAnalyzer",
+        "--analyzer",
+        "broken"
+      ],
+      "exit_code": 1,
+      "duration_seconds": 0.899745,
+      "diagnostics": {
+        "statuses": {
+          "succeeded": 1,
+          "failed": 1
+        },
+        "jobs_total": 2,
+        "attempts_total": 2,
+        "retries": 0,
+        "duration_ms": 489.836,
+        "events": [
+          {
+            "analyzer_id": "length",
+            "analyzer_version": "1.0",
+            "attempt_no": 1,
+            "correlation_id": "72a85bd8-3e61-4be0-809e-5c3572324e3a",
+            "created_at": "2026-12-14T23:42:08.562018+00:00",
+            "duration_ms": 0,
+            "error_code": null,
+            "job_id": "11b4ddd9-cb26-478a-ac6b-57321bf18597",
+            "status": "running"
+          },
+          {
+            "analyzer_id": "length",
+            "analyzer_version": "1.0",
+            "attempt_no": 1,
+            "correlation_id": "72a85bd8-3e61-4be0-809e-5c3572324e3a",
+            "created_at": "2026-12-14T23:42:08.817677+00:00",
+            "duration_ms": 249.371,
+            "error_code": null,
+            "job_id": "11b4ddd9-cb26-478a-ac6b-57321bf18597",
+            "status": "succeeded"
+          },
+          {
+            "analyzer_id": "broken",
+            "analyzer_version": "1.0",
+            "attempt_no": 1,
+            "correlation_id": "72a85bd8-3e61-4be0-809e-5c3572324e3a",
+            "created_at": "2026-12-14T23:42:08.823777+00:00",
+            "duration_ms": 0,
+            "error_code": null,
+            "job_id": "a17c2657-92c5-4830-883c-c5da7e18b28d",
+            "status": "running"
+          },
+          {
+            "analyzer_id": "broken",
+            "analyzer_version": "1.0",
+            "attempt_no": 1,
+            "correlation_id": "72a85bd8-3e61-4be0-809e-5c3572324e3a",
+            "created_at": "2026-12-14T23:42:09.072363+00:00",
+            "duration_ms": 240.465,
+            "error_code": "permanent_error",
+            "job_id": "a17c2657-92c5-4830-883c-c5da7e18b28d",
+            "status": "failed"
+          }
+        ]
+      },
+      "reports": 1,
+      "attempts": [
+        {
+          "analyzer_id": "length",
+          "history": [
+            {
+              "attempt_no": 1,
+              "status": "succeeded",
+              "error_code": null
+            }
+          ]
+        },
+        {
+          "analyzer_id": "broken",
+          "history": [
+            {
+              "attempt_no": 1,
+              "status": "failed",
+              "error_code": "permanent_error"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "transient",
+      "command": [
+        "C:\\Users\\sneg2\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+        "-m",
+        "school",
+        "pipeline",
+        "C:\\python\\data\\extensions.jsonl",
+        "--assignments",
+        "C:\\python\\data\\assignments.json",
+        "--db",
+        "C:\\Users\\sneg2\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{26e0c89c-53d1-4b54-a865-f7201f163981}\\Temp\\school-failures-hwianu2z\\transient.sqlite3",
+        "--submission-id",
+        "extra-001",
+        "--idempotency-key",
+        "experiment",
+        "--analyzer",
+        "length",
+        "--backoff",
+        "0",
+        "--jitter",
+        "0",
+        "--plugin",
+        "school.plugins:UnavailableAnalyzer",
+        "--analyzer",
+        "unavailable"
+      ],
+      "exit_code": 1,
+      "duration_seconds": 1.38276,
+      "diagnostics": {
+        "statuses": {
+          "succeeded": 1,
+          "failed": 1
+        },
+        "jobs_total": 2,
+        "attempts_total": 4,
+        "retries": 2,
+        "duration_ms": 961.788,
+        "events": [
+          {
+            "analyzer_id": "length",
+            "analyzer_version": "1.0",
+            "attempt_no": 1,
+            "correlation_id": "ad1a3389-9ae7-4580-b73a-3910e335d373",
+            "created_at": "2026-12-14T23:42:09.455383+00:00",
+            "duration_ms": 0,
+            "error_code": null,
+            "job_id": "64bc89c7-b9b1-4969-9788-cf4339485e20",
+            "status": "running"
+          },
+          {
+            "analyzer_id": "length",
+            "analyzer_version": "1.0",
+            "attempt_no": 1,
+            "correlation_id": "ad1a3389-9ae7-4580-b73a-3910e335d373",
+            "created_at": "2026-12-14T23:42:09.703111+00:00",
+            "duration_ms": 241.271,
+            "error_code": null,
+            "job_id": "64bc89c7-b9b1-4969-9788-cf4339485e20",
+            "status": "succeeded"
+          },
+          {
+            "analyzer_id": "unavailable",
+            "analyzer_version": "1.0",
+            "attempt_no": 1,
+            "correlation_id": "ad1a3389-9ae7-4580-b73a-3910e335d373",
+            "created_at": "2026-12-14T23:42:09.709680+00:00",
+            "duration_ms": 0,
+            "error_code": null,
+            "job_id": "676caf8f-0026-4068-bb85-d4d4b8be437a",
+            "status": "running"
+          },
+          {
+            "analyzer_id": "unavailable",
+            "analyzer_version": "1.0",
+            "attempt_no": 1,
+            "correlation_id": "ad1a3389-9ae7-4580-b73a-3910e335d373",
+            "created_at": "2026-12-14T23:42:09.958183+00:00",
+            "duration_ms": 241.305,
+            "error_code": "dependency_unavailable",
+            "job_id": "676caf8f-0026-4068-bb85-d4d4b8be437a",
+            "status": "failed"
+          },
+          {
+            "analyzer_id": "unavailable",
+            "analyzer_version": "1.0",
+            "attempt_no": 2,
+            "correlation_id": "ad1a3389-9ae7-4580-b73a-3910e335d373",
+            "created_at": "2026-12-14T23:42:09.963596+00:00",
+            "duration_ms": 0,
+            "error_code": null,
+            "job_id": "676caf8f-0026-4068-bb85-d4d4b8be437a",
+            "status": "running"
+          },
+          {
+            "analyzer_id": "unavailable",
+            "analyzer_version": "1.0",
+            "attempt_no": 2,
+            "correlation_id": "ad1a3389-9ae7-4580-b73a-3910e335d373",
+            "created_at": "2026-12-14T23:42:10.214432+00:00",
+            "duration_ms": 242.537,
+            "error_code": "dependency_unavailable",
+            "job_id": "676caf8f-0026-4068-bb85-d4d4b8be437a",
+            "status": "failed"
+          },
+          {
+            "analyzer_id": "unavailable",
+            "analyzer_version": "1.0",
+            "attempt_no": 3,
+            "correlation_id": "ad1a3389-9ae7-4580-b73a-3910e335d373",
+            "created_at": "2026-12-14T23:42:10.220235+00:00",
+            "duration_ms": 0,
+            "error_code": null,
+            "job_id": "676caf8f-0026-4068-bb85-d4d4b8be437a",
+            "status": "running"
+          },
+          {
+            "analyzer_id": "unavailable",
+            "analyzer_version": "1.0",
+            "attempt_no": 3,
+            "correlation_id": "ad1a3389-9ae7-4580-b73a-3910e335d373",
+            "created_at": "2026-12-14T23:42:10.464075+00:00",
+            "duration_ms": 236.675,
+            "error_code": "dependency_unavailable",
+            "job_id": "676caf8f-0026-4068-bb85-d4d4b8be437a",
+            "status": "failed"
+          }
+        ]
+      },
+      "reports": 1,
+      "attempts": [
+        {
+          "analyzer_id": "length",
+          "history": [
+            {
+              "attempt_no": 1,
+              "status": "succeeded",
+              "error_code": null
+            }
+          ]
+        },
+        {
+          "analyzer_id": "unavailable",
+          "history": [
+            {
+              "attempt_no": 1,
+              "status": "failed",
+              "error_code": "dependency_unavailable"
+            },
+            {
+              "attempt_no": 2,
+              "status": "failed",
+              "error_code": "dependency_unavailable"
+            },
+            {
+              "attempt_no": 3,
+              "status": "failed",
+              "error_code": "dependency_unavailable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "after-compute",
+      "command": [
+        "C:\\Users\\sneg2\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+        "-m",
+        "school",
+        "pipeline",
+        "C:\\python\\data\\extensions.jsonl",
+        "--assignments",
+        "C:\\python\\data\\assignments.json",
+        "--db",
+        "C:\\Users\\sneg2\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{26e0c89c-53d1-4b54-a865-f7201f163981}\\Temp\\school-failures-hwianu2z\\after-compute.sqlite3",
+        "--submission-id",
+        "extra-001",
+        "--idempotency-key",
+        "experiment",
+        "--analyzer",
+        "length",
+        "--backoff",
+        "0",
+        "--jitter",
+        "0",
+        "--crash-at",
+        "after-compute"
+      ],
+      "exit_code": 86,
+      "duration_seconds": 0.497076,
+      "resume_seconds": 0.517421,
+      "resume_command": [
+        "C:\\Users\\sneg2\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+        "-m",
+        "school",
+        "resume",
+        "--db",
+        "C:\\Users\\sneg2\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{26e0c89c-53d1-4b54-a865-f7201f163981}\\Temp\\school-failures-hwianu2z\\after-compute.sqlite3"
+      ],
+      "resume_exit_code": 0,
+      "diagnostics": {
+        "statuses": {
+          "succeeded": 1
+        },
+        "jobs_total": 1,
+        "attempts_total": 2,
+        "retries": 1,
+        "duration_ms": 676.667,
+        "events": [
+          {
+            "analyzer_id": "length",
+            "analyzer_version": "1.0",
+            "attempt_no": 1,
+            "correlation_id": "fc4ed221-4570-4649-a635-dd65ac7d6736",
+            "created_at": "2026-12-14T23:42:10.785080+00:00",
+            "duration_ms": 0,
+            "error_code": null,
+            "job_id": "d6e45b5b-bb07-4889-9637-391719babaae",
+            "status": "running"
+          },
+          {
+            "analyzer_id": "length",
+            "analyzer_version": "1.0",
+            "attempt_no": 1,
+            "correlation_id": "fc4ed221-4570-4649-a635-dd65ac7d6736",
+            "created_at": "2026-12-14T23:42:11.223810+00:00",
+            "duration_ms": 437.742,
+            "error_code": "interrupted",
+            "job_id": "d6e45b5b-bb07-4889-9637-391719babaae",
+            "status": "interrupted"
+          },
+          {
+            "analyzer_id": "length",
+            "analyzer_version": "1.0",
+            "attempt_no": 2,
+            "correlation_id": "fc4ed221-4570-4649-a635-dd65ac7d6736",
+            "created_at": "2026-12-14T23:42:11.232796+00:00",
+            "duration_ms": 0,
+            "error_code": null,
+            "job_id": "d6e45b5b-bb07-4889-9637-391719babaae",
+            "status": "running"
+          },
+          {
+            "analyzer_id": "length",
+            "analyzer_version": "1.0",
+            "attempt_no": 2,
+            "correlation_id": "fc4ed221-4570-4649-a635-dd65ac7d6736",
+            "created_at": "2026-12-14T23:42:11.477858+00:00",
+            "duration_ms": 238.925,
+            "error_code": null,
+            "job_id": "d6e45b5b-bb07-4889-9637-391719babaae",
+            "status": "succeeded"
+          }
+        ]
+      },
+      "reports": 1,
+      "attempts": [
+        {
+          "analyzer_id": "length",
+          "history": [
+            {
+              "attempt_no": 1,
+              "status": "interrupted",
+              "error_code": "interrupted"
+            },
+            {
+              "attempt_no": 2,
+              "status": "succeeded",
+              "error_code": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "after-save",
+      "command": [
+        "C:\\Users\\sneg2\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+        "-m",
+        "school",
+        "pipeline",
+        "C:\\python\\data\\extensions.jsonl",
+        "--assignments",
+        "C:\\python\\data\\assignments.json",
+        "--db",
+        "C:\\Users\\sneg2\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{26e0c89c-53d1-4b54-a865-f7201f163981}\\Temp\\school-failures-hwianu2z\\after-save.sqlite3",
+        "--submission-id",
+        "extra-001",
+        "--idempotency-key",
+        "experiment",
+        "--analyzer",
+        "length",
+        "--backoff",
+        "0",
+        "--jitter",
+        "0",
+        "--crash-at",
+        "after-save"
+      ],
+      "exit_code": 87,
+      "duration_seconds": 0.594706,
+      "resume_seconds": 0.31472,
+      "resume_command": [
+        "C:\\Users\\sneg2\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+        "-m",
+        "school",
+        "resume",
+        "--db",
+        "C:\\Users\\sneg2\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{26e0c89c-53d1-4b54-a865-f7201f163981}\\Temp\\school-failures-hwianu2z\\after-save.sqlite3"
+      ],
+      "resume_exit_code": 0,
+      "diagnostics": {
+        "statuses": {
+          "succeeded": 1
+        },
+        "jobs_total": 1,
+        "attempts_total": 1,
+        "retries": 0,
+        "duration_ms": 242.218,
+        "events": [
+          {
+            "analyzer_id": "length",
+            "analyzer_version": "1.0",
+            "attempt_no": 1,
+            "correlation_id": "1b2e9f81-024c-47c1-a71a-87f4312ac62f",
+            "created_at": "2026-12-14T23:42:11.846703+00:00",
+            "duration_ms": 0,
+            "error_code": null,
+            "job_id": "eb362529-898a-46ca-905b-3afabafdd031",
+            "status": "running"
+          },
+          {
+            "analyzer_id": "length",
+            "analyzer_version": "1.0",
+            "attempt_no": 1,
+            "correlation_id": "1b2e9f81-024c-47c1-a71a-87f4312ac62f",
+            "created_at": "2026-12-14T23:42:12.094646+00:00",
+            "duration_ms": 242.218,
+            "error_code": null,
+            "job_id": "eb362529-898a-46ca-905b-3afabafdd031",
+            "status": "succeeded"
+          }
+        ]
+      },
+      "reports": 1,
+      "attempts": [
+        {
+          "analyzer_id": "length",
+          "history": [
+            {
+              "attempt_no": 1,
+              "status": "succeeded",
+              "error_code": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

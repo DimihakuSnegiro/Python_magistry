@@ -5,7 +5,7 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from dataclasses import asdict, replace
 from pathlib import Path
-from typing import Protocol
+from typing import Protocol, Self
 
 from .errors import AnalysisFailure, SubmissionError
 from .hash import canonical_json
@@ -93,6 +93,8 @@ class InMemoryJobRepository(InMemorySubmissionRepository):
 
     def complete(self, job_id: str, report: AnalysisReport) -> None:
         job = self.get_job(job_id)
+        if job.status == "succeeded" and self.get_report(job_id) == report:
+            return
         check_result(job, report)
         if job.cancel_requested:
             raise AnalysisFailure("Для задания запрошена отмена")
@@ -149,7 +151,7 @@ class SQLiteRepository:
             );
         """)
 
-    def __enter__(self) -> "SQLiteRepository":
+    def __enter__(self) -> Self:
         return self
 
     def __exit__(self, *args: object) -> None:
@@ -239,6 +241,8 @@ class SQLiteRepository:
         with self.connection:
             self.connection.execute("BEGIN IMMEDIATE")
             job = self.get_job(job_id)
+            if job.status == "succeeded" and self.get_report(job_id) == report:
+                return
             check_result(job, report)
             if job.cancel_requested:
                 raise AnalysisFailure("Для задания запрошена отмена")
@@ -265,7 +269,7 @@ class SQLiteRepository:
         return job
 
     @contextmanager
-    def execution(self) -> Iterator[None]:
+    def execution(self, *, recover: bool = True) -> Iterator[None]:
         with self.path.with_suffix(self.path.suffix + ".lock").open("a+b") as handle:
             if handle.tell() == 0:
                 handle.write(b"0")
@@ -283,8 +287,22 @@ class SQLiteRepository:
             except OSError as exc:
                 raise AnalysisFailure("Для этой БД уже работает исполнитель") from exc
             try:
-                for job in self.list_jobs():
-                    if job.status not in TERMINAL_STATUSES:
+                has_plans = self.connection.execute(
+                    "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'plans'"
+                ).fetchone()
+                planned_ids = (
+                    {
+                        row[0]
+                        for row in self.connection.execute("SELECT job_id FROM plans")
+                    }
+                    if has_plans
+                    else set()
+                )
+                for job in self.list_jobs() if recover else []:
+                    if (
+                        job.status not in TERMINAL_STATUSES
+                        and job.job_id not in planned_ids
+                    ):
                         self.change_status(
                             job.job_id,
                             "failed",

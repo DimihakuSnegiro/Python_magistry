@@ -1,6 +1,6 @@
 # Приём учебных работ и анализ сходства
 
-Лабораторные работы 1-3 по направлению **Python Core**. Приложение принимает работы из JSONL, проверяет данные, запускает анализаторы и сравнивает код токеновым и AST-методом. ЛР 3 добавляет ограниченный исполнитель и хранение сдач, заданий анализа и отчётов в SQLite. Присланный код обрабатывается как текст.
+Лабораторные работы 1-4 по направлению **Python Core**. Приложение принимает работы из JSONL, проверяет данные, запускает анализаторы и сравнивает код токеновым и AST-методом. ЛР 3 добавляет ограниченный исполнитель и хранение в SQLite. ЛР 4 добавляет повторы, восстановление, диагностику и ручные решения преподавателя. Присланный код обрабатывается как текст.
 
 ## Установка
 
@@ -153,6 +153,75 @@ python -m school benchmark-jobs data/lab2 --count 20 --workers 3 --repeat 3 --ou
 
 Описание статусов, транзакции, измерений и ограничений - в [отчёте ЛР 3](reports/report_lab3.md).
 
+## ЛР 4: надёжность и релиз
+
+Версия пакета - **1.0.0** (`release-1.0`). Рабочие зависимости по-прежнему отсутствуют.
+Новый последовательный конвейер сохраняет весь пакет и контекст анализа в SQLite.
+Временные ошибки повторяются в пределах бюджета; постоянные завершают задание.
+
+```bash
+python -m school pipeline data/extensions.jsonl --assignments data/assignments.json --db data/release.sqlite3 --analyzer declaration --idempotency-key demo
+python -m school status --db data/release.sqlite3
+```
+
+Скопируйте `job_id` для сдачи `extra-001` из вывода. Преподаватель читает отчёт
+и отдельно сохраняет решение; студент получает отчёт и публичную обратную связь:
+
+```bash
+python -m school report JOB_ID --db data/release.sqlite3
+python -m school decide JOB_ID --db data/release.sqlite3 --teacher-id teacher-1 --outcome needs_clarification --rationale "Объясните, как проверялся результат помощника."
+python -m school feedback JOB_ID --db data/release.sqlite3 --student-id student-001
+python -m school decisions JOB_ID --db data/release.sqlite3
+```
+
+Анализаторы не создают решения. Допустимы `no_issue`, `needs_clarification`,
+`policy_violation`; для последнего требуется непустое rationale. Новые решения
+добавляются в историю. В CLI используется доверенная локальная модель доступа:
+ввод ID не удостоверяет личность пользователя.
+
+Пример аварийного завершения после вычисления до сохранения (ожидаемый код `86`)
+и продолжения из журнала:
+
+```bash
+python -m school pipeline data/extensions.jsonl --assignments data/assignments.json --db data/crash.sqlite3 --analyzer length --idempotency-key crash-demo --crash-at after-compute
+python -m school resume --db data/crash.sqlite3
+python -m school diagnostics --db data/crash.sqlite3 --output reports/lab4/diagnostics.json --log reports/lab4/events.jsonl
+```
+
+Вторую точку сбоя показывает `--crash-at after-save` на новой БД (код `87`).
+В обоих случаях сохраняется не более одного итогового отчёта на задание.
+Повтор `pipeline` с тем же ключом или `resume` не перезапускает завершённые задания.
+Для нового анализа после ошибки используйте новый ключ. По умолчанию выполняется
+до трёх попыток; доступны `--max-attempts`, `--backoff`, `--jitter`, `--seed`, `--timeout`.
+
+Ошибающийся plugin и работоспособный анализатор в одном пакете:
+
+```bash
+python -m school pipeline data/extensions.jsonl --assignments data/assignments.json --db data/plugin-errors.sqlite3 --plugin school.plugins:BrokenAnalyzer --analyzer broken --analyzer length --idempotency-key plugins-demo
+```
+
+Ожидается код `1`: ошибка `broken` не мешает отчётам `length`. Временную недоступность
+показывает `school.plugins:UnavailableAnalyzer` с `--analyzer unavailable`.
+Пример собственного plugin и контракт описаны в [plugin API](docs/plugin_api.md).
+
+Резервная копия и восстановление в новый файл:
+
+```bash
+python -m school backup backups/release.sqlite3 --db data/release.sqlite3
+python -m school restore backups/release.sqlite3 --db data/restored.sqlite3
+```
+
+Чистая установка вне проекта и воспроизведение отказов:
+
+```bash
+python -m build --no-isolation
+python scripts/verify_release.py dist/school_lab-1.0.0-py3-none-any.whl
+python scripts/check_failures.py
+```
+
+Скрипт устанавливает wheel в новый venv без сети и сохраняет команды и результат.
+Для ручной установки wheel и эксплуатации см. [инструкцию релиза](docs/release.md).
+
 ## Проверки и сборка
 
 ```bash
@@ -171,6 +240,12 @@ python -m build --no-isolation
 - [Отчёт по ЛР 3: исполнитель, SQLite и CLI](reports/report_lab3.md)
 - [Измерения ЛР 3](reports/lab3/performance.json)
 - [Пример сохранённого задания и отчёта ЛР 3](reports/lab3/example_batch.json)
+- [Отчёт по ЛР 4: отказы, восстановление и релиз](reports/report_lab4.md)
+- [Установка релиза, сценарий демонстрации и backup/restore](docs/release.md)
+- [Схема данных, состояния и транзакции](docs/schema.md)
+- [Plugin API и пример расширения](docs/plugin_api.md)
+- [Эксперименты отказов ЛР 4](reports/lab4/failures.json)
+- [Проверка чистой установки ЛР 4](reports/lab4/release_check.json)
 - [Результаты качества](reports/lab2/quality.json)
 - [Результаты производительности](reports/lab2/performance.json)
 - [Использование ИИ](AI_USAGE.md)

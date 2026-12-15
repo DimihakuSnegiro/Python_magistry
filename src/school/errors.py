@@ -11,3 +11,15 @@ class SubmissionError(Exception):
 
 class AnalysisFailure(Exception):
     pass
+
+
+class TransientAnalysisFailure(AnalysisFailure):
+    """Временная ошибка зависимости: анализ можно безопасно повторить."""
+
+
+class InvalidReportFailure(AnalysisFailure):
+    """Нарушен контракт результата анализатора."""
+
+
+class InvalidCodeFailure(AnalysisFailure):
+    """Анализатор не может разобрать синтаксис кода."""

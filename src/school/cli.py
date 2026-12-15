@@ -16,6 +16,7 @@ from .job_cli import add_job_commands, job_command
 from .metrics import Timing, timed
 from .models import AnalysisContext, ImportReport
 from .performance import profile_similarity
+from .release_cli import RELEASE_COMMANDS, add_release_commands, release_command
 from .repository import InMemorySubmissionRepository
 from .service import SubmissionService
 from .sources import JSONLSource
@@ -211,6 +212,7 @@ def main(argv: list[str] | None = None) -> int:
     analyze_command.add_argument("--analyzer", action="append", dest="analyzers")
     analyze_command.add_argument("--config-version", default="1")
     add_job_commands(commands, analyze_command)
+    add_release_commands(commands)
     benchmark_command = commands.add_parser(
         "benchmark", help="Измерить время импорта в свежий репозиторий"
     )
@@ -249,6 +251,9 @@ def main(argv: list[str] | None = None) -> int:
     profile_command.add_argument("--queries", type=_positive_int, default=3)
     profile_command.set_defaults(output=None)
     args = parser.parse_args(argv)
+
+    if args.command in RELEASE_COMMANDS:
+        return release_command(args)
 
     if args.command in ("submit", "status", "report", "cancel", "benchmark-jobs"):
         return job_command(args)

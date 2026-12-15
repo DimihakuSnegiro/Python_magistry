@@ -1,16 +1,24 @@
 import asyncio
 import math
 import multiprocessing
+import os
 from collections import deque
+from contextlib import redirect_stderr, redirect_stdout
 from dataclasses import dataclass
 from multiprocessing.connection import Connection
 from types import TracebackType
 from typing import Protocol
 
 from .application import build_application
-from .errors import AnalysisFailure
+from .errors import (
+    AnalysisFailure,
+    InvalidCodeFailure,
+    InvalidReportFailure,
+    TransientAnalysisFailure,
+)
 from .jobs import TERMINAL_STATUSES, AnalysisJob, new_job
 from .models import AnalysisContext, AnalysisReport, Submission
+from .plugins import load_plugins
 from .registry import AnalyzerRegistry
 from .reports import validate_report
 from .storage import JobRepository
@@ -34,19 +42,40 @@ def _analyze_process(
     submission: Submission,
     analyzer_id: str,
     context: AnalysisContext,
+    plugins: tuple[str, ...] = (),
 ) -> None:
     try:
-        analyzer = build_application().registry.create(analyzer_id)
-        report = analyzer.analyze(submission, context)
-        validate_report(report, submission, context)
-        connection.send(report)
-    except Exception as exc:
-        connection.send(f"{type(exc).__name__}: {exc}")
+        # Plugin возвращает отчёт через Pipe, его print не является журналом.
+        with (
+            open(os.devnull, "w", encoding="utf-8") as output,
+            redirect_stdout(output),
+            redirect_stderr(output),
+        ):
+            registry = build_application().registry
+            load_plugins(registry, plugins)
+            analyzer = registry.create(analyzer_id)
+            report = analyzer.analyze(submission, context)
+            try:
+                validate_report(report, submission, context)
+            except AnalysisFailure:
+                raise InvalidReportFailure("Неверная структура отчёта") from None
+            connection.send(report)
+    except SyntaxError:
+        connection.send(InvalidCodeFailure("Недопустимый синтаксис кода"))
+    except InvalidReportFailure:
+        connection.send(InvalidReportFailure("Неверная структура отчёта"))
+    except (TransientAnalysisFailure, OSError):
+        connection.send(TransientAnalysisFailure("Зависимость временно недоступна"))
+    except Exception:
+        connection.send(AnalysisFailure("Ошибка анализатора или неверный отчёт"))
     finally:
         connection.close()
 
 
 class ProcessAnalysisAdapter:
+    def __init__(self, plugins: tuple[str, ...] = ()) -> None:
+        self.plugins = plugins
+
     async def run(
         self,
         submission: Submission,
@@ -55,8 +84,10 @@ class ProcessAnalysisAdapter:
     ) -> AnalysisReport:
         context_mp = multiprocessing.get_context("spawn")
         receiver, sender = context_mp.Pipe(duplex=False)
+        arguments = (sender, submission, analyzer_id, context)
         process = context_mp.Process(
-            target=_analyze_process, args=(sender, submission, analyzer_id, context)
+            target=_analyze_process,
+            args=(*arguments, self.plugins) if self.plugins else arguments,
         )
         try:
             process.start()
@@ -68,6 +99,8 @@ class ProcessAnalysisAdapter:
                     )
                 await asyncio.sleep(0.01)
             result = receiver.recv()
+            if isinstance(result, AnalysisFailure):
+                raise result
             if not isinstance(result, AnalysisReport):
                 raise AnalysisFailure(str(result))
             return result
